@@ -78,9 +78,14 @@
     if (p >= 1) state.camAnim = null;
     applyCam();
   }
+  // 宽场景 + 宽屏：按 cover 铺满，左右不留白；近景方形图仍按 contain 完整露出
+  function fitFactor(w, h, vw, vh) {
+    const cover = (w / h >= 1.4) && (vw / vh >= 1.35);
+    return cover ? Math.max(vw / w, vh / h) * 1.001 : Math.min(vw / w, vh / h) * .996;
+  }
   function fitAll(animate) {
     const { w, h } = state.cfg;
-    const fit = Math.min(state.vw / w, state.vh / h) * .996;
+    const fit = fitFactor(w, h, state.vw, state.vh);
     state.fit = fit;
     state.min = fit;
     state.max = Math.max(2.2, fit * 6);
@@ -590,7 +595,7 @@
       state.ready = true;
       buildScene(cfg);
       sceneStart = performance.now();
-      state.fit = Math.min(state.vw / cfg.w, state.vh / cfg.h) * .996;
+      state.fit = fitFactor(cfg.w, cfg.h, state.vw, state.vh);
       state.min = state.fit;
       state.max = Math.max(2.2, state.fit * 6);
       if (opts.keepCam) {
@@ -693,7 +698,7 @@
     ctxU.setTransform(1, 0, 0, 1, 0, 0);
     if (state.cfg) {
       const wasFit = !state.fit || state.fit === 0;
-      state.fit = Math.min(state.vw / state.cfg.w, state.vh / state.cfg.h) * .996;
+      state.fit = fitFactor(state.cfg.w, state.cfg.h, state.vw, state.vh);
       state.min = state.fit;
       state.max = Math.max(2.2, state.fit * 6);
       if (wasFit) fitAll(false); else { state.cam.scale = Math.max(state.min, state.cam.scale); applyCam(); }
