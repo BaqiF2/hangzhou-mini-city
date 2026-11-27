@@ -1,0 +1,8 @@
+_build/
+_inspect/
+assets/raw/
+assets/pano_view.png
+assets/q_*.png
+q_*.png
+node_modules/
+.DS_Store
