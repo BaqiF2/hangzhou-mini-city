@@ -558,7 +558,7 @@
     const f = state.mode === 'night'
       ? 'brightness(0.56) saturate(0.72) hue-rotate(10deg) contrast(1.06)'
       : state.mode === 'dusk'
-        ? 'brightness(0.84) saturate(0.94) sepia(0.12) hue-rotate(-8deg)'
+        ? 'brightness(0.76) sepia(0.5) saturate(1.18) hue-rotate(-16deg) contrast(1.02)'
         : 'none';
     base.style.filter = f;
     for (const el of occlLayer.children) el.style.filter = f;

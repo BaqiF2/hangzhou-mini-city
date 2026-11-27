@@ -129,7 +129,7 @@ img { -webkit-user-drag: none; user-select: none; }
 #backdrop {
   position: absolute; inset: -6%; width: 112%; height: 112%;
   object-fit: cover; filter: blur(26px) saturate(1.04) brightness(.94);
-  opacity: .9; pointer-events: none; transition: opacity .4s ease;
+  opacity: 0; pointer-events: none; transition: opacity .4s ease;
 }
 #stage.near #backdrop { opacity: 0; }
 #stage.near .map-bg {

@@ -594,7 +594,8 @@
       text: '一张会动的杭州像素地图，14 个板块、161 处地方，点开能听普通话讲解。',
       url
     };
-    if (navigator.share) {
+    const mobile = /Mobi|Android|iPhone|iPad|HarmonyOS/i.test(navigator.userAgent);
+    if (navigator.share && mobile) {
       try { await navigator.share(data); toast('已唤起系统分享'); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
     }
